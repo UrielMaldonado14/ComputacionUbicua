@@ -1,0 +1,27 @@
+int hum1 = A0;
+int ldr = A1;
+int hum2 = A2;
+int button = 2;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(button, INPUT_PULLUP);
+}
+
+void loop() {
+  int valHum1 = analogRead(hum1);
+  int valLDR = analogRead(ldr);
+  int valHum2 = analogRead(hum2);
+  int valBtn = digitalRead(button);
+
+  Serial.print("HUM1:");
+  Serial.print(valHum1);
+  Serial.print(",LDR:");
+  Serial.print(valLDR);
+  Serial.print(",HUM2:");
+  Serial.print(valHum2);
+  Serial.print(",BTN:");
+  Serial.println(valBtn);
+
+  delay(500);
+}
